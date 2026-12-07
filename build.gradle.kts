@@ -1,12 +1,12 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    id("org.springframework.boot") version "4.1.1"
+    id("org.springframework.boot") version "4.2.0"
     id("io.spring.dependency-management") version "1.1.7"
-    id("io.github.ben-manes.versions") version "0.65.0"
-    kotlin("jvm") version "2.4.21"
-    kotlin("plugin.spring") version "2.4.21"
-    kotlin("plugin.jpa") version "2.4.21"
+    id("io.github.ben-manes.versions") version "0.67.0"
+    kotlin("jvm") version "2.5.0"
+    kotlin("plugin.spring") version "2.5.0"
+    kotlin("plugin.jpa") version "2.5.0"
 }
 
 group = "inno.tech"
@@ -33,20 +33,20 @@ repositories {
 dependencies {
     //core
     implementation("org.springframework.boot:spring-boot-starter")
-    implementation("org.telegram:telegrambots-springboot-longpolling-starter:10.3.0")
-    implementation("org.telegram:telegrambots-client:10.3.0")
+    implementation("org.telegram:telegrambots-springboot-longpolling-starter:10.4.0")
+    implementation("org.telegram:telegrambots-client:10.4.0")
 
     //database
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     implementation("org.springframework.boot:spring-boot-starter-liquibase")
     implementation("org.liquibase:liquibase-core:5.0.4")
-    runtimeOnly("org.postgresql:postgresql:42.7.14")
+    runtimeOnly("org.postgresql:postgresql:42.7.15")
 
     //kotlin
     implementation("org.jetbrains.kotlin:kotlin-reflect")
 
     //logging
-    implementation("io.github.oshai:kotlin-logging-jvm:8.0.4")
+    implementation("io.github.oshai:kotlin-logging-jvm:8.0.7")
 
     //test
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
