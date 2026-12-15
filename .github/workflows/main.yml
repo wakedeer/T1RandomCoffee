@@ -33,4 +33,18 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Build and run tests
-        run: ./gradlew clean build --no-daemon
+        run: |
+          set -o pipefail
+          log=$(mktemp)
+          trap 'rm -f "$log"' EXIT
+          for attempt in 1 2 3; do
+            if ./gradlew clean build --no-daemon 2>&1 | tee "$log"; then
+              exit 0
+            else
+              status=$?
+            fi
+            if [ "$attempt" -eq 3 ] || ! grep -Fq 'Received status code 429' "$log"; then
+              exit "$status"
+            fi
+            sleep $((attempt * 30))
+          done
