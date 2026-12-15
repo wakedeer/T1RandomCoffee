@@ -33,4 +33,23 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Build and run tests
-        run: ./gradlew clean build --no-daemon
+        run: |
+          log=$(mktemp)
+          trap 'rm -f "$log"' EXIT
+          for attempt in 1 2 3; do
+            if ./gradlew clean build --no-daemon 2>&1 | tee "$log"; then
+              exit 0
+            else
+              status=("${PIPESTATUS[@]}")
+            fi
+            if (( status[0] == 0 )); then
+              exit "${status[1]}"
+            fi
+            if (( attempt == 3 )) ||
+              ! grep -Fq "https://repo.maven.apache.org/maven2/" "$log" ||
+              ! grep -Fq "Received status code 429 from server: Too Many Requests" "$log"; then
+              exit "${status[0]}"
+            fi
+            echo "Maven Central rate limited the build; retrying in $((attempt * 60)) seconds."
+            sleep $((attempt * 60))
+          done
